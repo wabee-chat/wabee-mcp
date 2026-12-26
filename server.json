@@ -1,0 +1,33 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "chat.wabee/wabee",
+  "title": "Wabee",
+  "description": "WhatsApp Business: send templates and messages, read and answer chats, find and save contacts.",
+  "version": "1.0.0",
+  "websiteUrl": "https://wabee.chat/developers/mcp",
+  "icons": [
+    { "src": "https://wabee.chat/favicon.svg", "mimeType": "image/svg+xml", "sizes": ["any"] }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.wabee.chat/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Your Wabee API key, sent as a bearer token. Create one in Wabee under Developers > API.",
+          "value": "Bearer {api_key}",
+          "isRequired": true,
+          "isSecret": true,
+          "variables": {
+            "api_key": {
+              "description": "Wabee API key, from Developers > API in Wabee",
+              "isRequired": true,
+              "isSecret": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

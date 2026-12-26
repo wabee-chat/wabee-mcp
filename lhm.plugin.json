@@ -1,0 +1,534 @@
+{
+  "identifier": "wabee-chat-wabee-mcp",
+  "name": "Wabee",
+  "version": "1.0.0",
+  "description": "Work with your business's WhatsApp by asking: read chats, reply to customers, send approved templates, find contacts and see campaign results. Hosted, with sign-in.",
+  "author": "Wabee",
+  "authorUrl": "https://wabee.chat",
+  "homepage": "https://wabee.chat",
+  "icon": "https://wabee.chat/icon-512.png",
+  "cloudEndpoint": "https://api.wabee.chat/mcp",
+  "tags": [
+    "whatsapp",
+    "whatsapp-business",
+    "messaging",
+    "customer-support",
+    "crm",
+    "shared-inbox"
+  ],
+  "tools": [
+    {
+      "name": "get_account",
+      "title": "Get account",
+      "description": "The Wabee workspace this connection belongs to: its name, plan and WhatsApp numbers.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Get account",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_templates",
+      "title": "List message templates",
+      "description": "WhatsApp templates approved by Meta, with their text. `fields` lists every value to fill in: `in` is the part of the template it goes in, `key` its key there.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "List message templates",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "send_template",
+      "title": "Send a template message",
+      "description": "Sends an approved WhatsApp template to one person. Not for campaigns or lists: those can only be started in the Wabee app, under Campaigns. Works at any time, unless they opted out. Adds them as a contact if they're new. Each call sends it again.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "to": {
+            "type": "string",
+            "description": "WhatsApp number with country code, e.g. +14155550123, or a contact's id."
+          },
+          "template": {
+            "type": "string",
+            "description": "The template's name."
+          },
+          "language": {
+            "type": "string",
+            "description": "The template's language, e.g. en or en_US. Needed when the name exists in several."
+          },
+          "variables": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Values for the text, by key, e.g. {\"1\": \"Emma\", \"2\": \"A-4521\"}."
+          },
+          "header": {
+            "type": "string",
+            "description": "Value for the header's variable, if it has one."
+          },
+          "headerMediaUrl": {
+            "type": "string",
+            "description": "Public https:// address of the header's image, video or document, if it has one."
+          },
+          "buttons": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Values for buttons, by button number from 0, e.g. {\"0\": \"A-4521\"}."
+          },
+          "name": {
+            "type": "string",
+            "description": "The person's name, saved on the contact."
+          },
+          "from": {
+            "type": "string",
+            "description": "Which of the business's numbers to use, by its id. Leave out for the usual one."
+          }
+        },
+        "required": [
+          "to",
+          "template"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Send a template message",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "send_message",
+      "title": "Send a message",
+      "description": "Sends a WhatsApp text, optionally with a file or up to 3 reply buttons. Only works within 24 hours of the customer's last message; after that, WhatsApp only accepts approved templates. Each call sends it again.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "to": {
+            "type": "string",
+            "description": "WhatsApp number with country code, e.g. +14155550123, or a contact's id."
+          },
+          "text": {
+            "type": "string",
+            "description": "The message, or the file's caption. Up to 4,096 characters (1,024 with a file or buttons)."
+          },
+          "mediaUrl": {
+            "type": "string",
+            "description": "Public https:// address of an image, video, audio file or document to send."
+          },
+          "buttons": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 20
+            },
+            "maxItems": 3,
+            "description": "Reply buttons under the text. Not together with a file."
+          },
+          "from": {
+            "type": "string",
+            "description": "Which of the business's numbers to use, by its id. Leave out for the usual one."
+          }
+        },
+        "required": [
+          "to"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Send a message",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "get_message_status",
+      "title": "Get a message's status",
+      "description": "Whether a message was sent, delivered, read or failed (and why). Uses the id a send returned; kept for 30 days.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The message's id."
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Get a message's status",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "read_chat",
+      "title": "Read a chat",
+      "description": "The latest messages in a contact's WhatsApp chat, newest first.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "phone": {
+            "type": "string",
+            "description": "WhatsApp number with country code, e.g. +14155550123, or a contact's id."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "How many to return."
+          },
+          "number": {
+            "type": "string",
+            "description": "Which of the business's numbers to use, by its id. Leave out for the usual one."
+          }
+        },
+        "required": [
+          "phone"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Read a chat",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "update_chat",
+      "title": "Assign, close or reopen a chat",
+      "description": "Assigns a contact's chat to someone on the team (by email address), or closes or reopens it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "phone": {
+            "type": "string",
+            "description": "WhatsApp number with country code, e.g. +14155550123, or a contact's id."
+          },
+          "assignTo": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A team member's email address, or null to unassign."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "closed"
+            ]
+          },
+          "number": {
+            "type": "string",
+            "description": "Which of the business's numbers to use, by its id. Leave out for the usual one."
+          }
+        },
+        "required": [
+          "phone"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Assign, close or reopen a chat",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "find_contacts",
+      "title": "Find contacts",
+      "description": "Looks up contacts by phone, email, the start of their name, or a tag (one at a time). With none of them, lists all contacts. `next` in the answer is the `after` of the next page.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "phone": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "tag": {
+            "type": "string"
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "id",
+              "newest"
+            ],
+            "description": "For all contacts or a tag."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "How many to return."
+          },
+          "after": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Find contacts",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "save_contact",
+      "title": "Add or update a contact",
+      "description": "Adds a contact, or updates the one with this number. Only what's given changes; tags are added to the ones they have.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "phone": {
+            "type": "string",
+            "description": "WhatsApp number with country code, e.g. +14155550123, or a contact's id."
+          },
+          "name": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Tags to add."
+          },
+          "removeTags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "attributes": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "description": "Custom fields by key. null removes one."
+          },
+          "optIn": {
+            "type": "boolean",
+            "description": "true only if the person agreed to get WhatsApp messages; false if they asked for none."
+          }
+        },
+        "required": [
+          "phone"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Add or update a contact",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_choices",
+      "title": "List tags, custom fields, team or segments",
+      "description": "The names and ids used in the workspace: its tags, custom fields, team members or segments.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "of": {
+            "type": "string",
+            "enum": [
+              "tags",
+              "fields",
+              "team",
+              "segments"
+            ]
+          }
+        },
+        "required": [
+          "of"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "List tags, custom fields, team or segments",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_sequences",
+      "title": "List drip sequences",
+      "description": "Drip sequences: series of templates sent to a contact over several days.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "List drip sequences",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "add_to_sequence",
+      "title": "Add a contact to a sequence",
+      "description": "Starts a drip sequence for a contact, who then gets its messages on their days. The contact must exist and have opted in.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sequenceId": {
+            "type": "string",
+            "description": "The sequence's id."
+          },
+          "phone": {
+            "type": "string",
+            "description": "WhatsApp number with country code, e.g. +14155550123, or a contact's id."
+          }
+        },
+        "required": [
+          "sequenceId",
+          "phone"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Add a contact to a sequence",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "remove_from_sequence",
+      "title": "Take a contact off a sequence",
+      "description": "Stops a drip sequence for one contact.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sequenceId": {
+            "type": "string",
+            "description": "The sequence's id."
+          },
+          "phone": {
+            "type": "string",
+            "description": "WhatsApp number with country code, e.g. +14155550123, or a contact's id."
+          }
+        },
+        "required": [
+          "sequenceId",
+          "phone"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Take a contact off a sequence",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_campaigns",
+      "title": "List campaigns",
+      "description": "Campaigns that were started in the Wabee app, newest first. Only for looking: a campaign can't be created, started or scheduled from here, only in the Wabee app under Campaigns. `next` in the answer is the `after` of the next page.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "How many to return."
+          },
+          "after": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "List campaigns",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_campaign",
+      "title": "Get a campaign's results",
+      "description": "One campaign's status, and how many of its messages were sent, delivered, read, clicked and failed.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The campaign's id."
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Get a campaign's results",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ],
+  "prompts": [],
+  "resources": []
+}
