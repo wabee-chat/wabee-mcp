@@ -1,5 +1,3 @@
-<img src="logo.png" alt="Wabee" width="96" height="96">
-
 # Wabee MCP server for WhatsApp
 
 Work with your business's WhatsApp chats and contacts by asking your AI assistant.
