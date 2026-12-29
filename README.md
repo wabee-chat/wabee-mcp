@@ -56,6 +56,14 @@ In Gemini on the web, open **Connectors**, click **Custom** and enter the server
 
 Open [Connect Apps](https://grok.com/connectors), click **Add a custom connector**, enter `Wabee` and the server address, and click **Add MCP**. See the [Grok guide](https://wabee.chat/integrations/grok).
 
+### Grok Bot
+
+Open [Wabee for Grok Bot](https://x.ai/bot/plugin/100588385), click **Add to Grok Bot** and sign in to Wabee.
+
+### Cursor
+
+Open [Wabee in Cursor's marketplace](https://cursor.com/marketplace/cursor/wabee), click **Add to Cursor** and sign in to Wabee. Or type `/add-plugin wabee` in Cursor's chat. The [developer docs](https://wabee.chat/developers/mcp) have every step.
+
 ### Other assistants, with an API key
 
 If your assistant can't sign in in a browser, create a key in Wabee under **Developers → API** and send it as a bearer token:
